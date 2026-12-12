@@ -534,20 +534,18 @@ export default function Layout() {
         aria-labelledby="mobileProfileOffcanvasLabel"
       >
         <div className="offcanvas-header border-bottom border-secondary border-opacity-25 py-3 px-3">
-          <div className="d-flex align-items-center gap-2">
-            <div className="profile-drawer-icon">
-              <i className="fa-solid fa-user text-primary"></i>
-            </div>
-            <div>
-              <h5 className="offcanvas-title fw-bold text-white mb-0" id="mobileProfileOffcanvasLabel" style={{ fontFamily: "'Outfit', sans-serif" }}>
+          <div className="d-flex align-items-center gap-2 min-w-0">
+            <S16BMark size={34} />
+            <div className="min-w-0">
+              <h5 className="offcanvas-title fw-bold text-white mb-0 text-truncate" id="mobileProfileOffcanvasLabel" style={{ fontFamily: "'Outfit', sans-serif" }}>
                 {user ? 'My Account' : 'Welcome Player'}
               </h5>
-              <div className="text-secondary small" style={{ fontSize: '0.72rem' }}>
-                S16B • Quick Menu
+              <div className="text-secondary small text-truncate" style={{ fontSize: '0.72rem' }}>
+                {siteName} • Quick Menu
               </div>
             </div>
           </div>
-          <button type="button" className="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+          <button type="button" className="btn-close btn-close-white flex-shrink-0" data-bs-dismiss="offcanvas" aria-label="Close"></button>
         </div>
 
         <div className="offcanvas-body p-3">
@@ -612,29 +610,29 @@ export default function Layout() {
                 </div>
 
                 <Link to="/" onClick={closeBootstrapOverlays} className={`profile-menu-item ${location.pathname === '/' ? 'active' : ''}`}>
-                  <div className="d-flex align-items-center gap-3">
+                  <div className="d-flex align-items-center gap-2 gap-sm-3 flex-grow-1 min-w-0">
                     <div className="profile-menu-icon" style={{ background: 'rgba(56, 189, 248, 0.15)', color: '#38bdf8' }}>
                       <i className="fa-solid fa-house"></i>
                     </div>
-                    <div>
-                      <div className="profile-menu-title">Home</div>
-                      <div className="profile-menu-desc">Return to casino lobby</div>
+                    <div className="min-w-0">
+                      <div className="profile-menu-title text-truncate">Home</div>
+                      <div className="profile-menu-desc text-truncate">Return to casino lobby</div>
                     </div>
                   </div>
-                  <i className="fa-solid fa-chevron-right text-secondary small"></i>
+                  <i className="fa-solid fa-chevron-right text-secondary small flex-shrink-0 ms-2"></i>
                 </Link>
 
                 <Link to="/my-bets" onClick={closeBootstrapOverlays} className={`profile-menu-item ${location.pathname === '/my-bets' ? 'active' : ''}`}>
-                  <div className="d-flex align-items-center gap-3">
+                  <div className="d-flex align-items-center gap-2 gap-sm-3 flex-grow-1 min-w-0">
                     <div className="profile-menu-icon" style={{ background: 'rgba(168, 85, 247, 0.15)', color: '#a855f7' }}>
                       <i className="fa-solid fa-receipt"></i>
                     </div>
-                    <div>
-                      <div className="profile-menu-title">My Bets</div>
-                      <div className="profile-menu-desc">Active &amp; settled bet slips</div>
+                    <div className="min-w-0">
+                      <div className="profile-menu-title text-truncate">My Bets</div>
+                      <div className="profile-menu-desc text-truncate">Active &amp; settled bet slips</div>
                     </div>
                   </div>
-                  <i className="fa-solid fa-chevron-right text-secondary small"></i>
+                  <i className="fa-solid fa-chevron-right text-secondary small flex-shrink-0 ms-2"></i>
                 </Link>
 
                 <Link
@@ -642,16 +640,16 @@ export default function Layout() {
                   onClick={closeBootstrapOverlays}
                   className={`profile-menu-item ${location.pathname === '/wallet/transactions' ? 'active' : ''}`}
                 >
-                  <div className="d-flex align-items-center gap-3">
+                  <div className="d-flex align-items-center gap-2 gap-sm-3 flex-grow-1 min-w-0">
                     <div className="profile-menu-icon" style={{ background: 'rgba(6, 182, 212, 0.15)', color: '#06b6d4' }}>
                       <i className="fa-solid fa-clock-rotate-left"></i>
                     </div>
-                    <div>
-                      <div className="profile-menu-title">Passbook</div>
-                      <div className="profile-menu-desc">Credit, debit &amp; win history</div>
+                    <div className="min-w-0">
+                      <div className="profile-menu-title text-truncate">Passbook</div>
+                      <div className="profile-menu-desc text-truncate">Credit, debit &amp; win history</div>
                     </div>
                   </div>
-                  <i className="fa-solid fa-chevron-right text-secondary small"></i>
+                  <i className="fa-solid fa-chevron-right text-secondary small flex-shrink-0 ms-2"></i>
                 </Link>
 
                 <Link
@@ -659,42 +657,42 @@ export default function Layout() {
                   onClick={closeBootstrapOverlays}
                   className={`profile-menu-item ${location.pathname.startsWith('/wallet') ? 'active' : ''}`}
                 >
-                  <div className="d-flex align-items-center gap-3">
+                  <div className="d-flex align-items-center gap-2 gap-sm-3 flex-grow-1 min-w-0">
                     <div className="profile-menu-icon" style={{ background: 'rgba(16, 185, 129, 0.15)', color: '#10b981' }}>
                       <i className="fa-solid fa-wallet"></i>
                     </div>
-                    <div>
-                      <div className="profile-menu-title">Wallet</div>
-                      <div className="profile-menu-desc">Balance &amp; account funds</div>
+                    <div className="min-w-0">
+                      <div className="profile-menu-title text-truncate">Wallet</div>
+                      <div className="profile-menu-desc text-truncate">Balance &amp; account funds</div>
                     </div>
                   </div>
-                  <i className="fa-solid fa-chevron-right text-secondary small"></i>
+                  <i className="fa-solid fa-chevron-right text-secondary small flex-shrink-0 ms-2"></i>
                 </Link>
 
                 <Link to="/wallet/withdraw" onClick={closeBootstrapOverlays} className="profile-menu-item">
-                  <div className="d-flex align-items-center gap-3">
+                  <div className="d-flex align-items-center gap-2 gap-sm-3 flex-grow-1 min-w-0">
                     <div className="profile-menu-icon" style={{ background: 'rgba(245, 158, 11, 0.15)', color: '#f59e0b' }}>
                       <i className="fa-solid fa-arrow-up-from-bracket"></i>
                     </div>
-                    <div>
-                      <div className="profile-menu-title">Withdraw</div>
-                      <div className="profile-menu-desc">Instant bank &amp; UPI payout</div>
+                    <div className="min-w-0">
+                      <div className="profile-menu-title text-truncate">Withdraw</div>
+                      <div className="profile-menu-desc text-truncate">Instant bank &amp; UPI payout</div>
                     </div>
                   </div>
-                  <i className="fa-solid fa-chevron-right text-secondary small"></i>
+                  <i className="fa-solid fa-chevron-right text-secondary small flex-shrink-0 ms-2"></i>
                 </Link>
 
                 <Link to="/wallet/deposit" onClick={closeBootstrapOverlays} className="profile-menu-item">
-                  <div className="d-flex align-items-center gap-3">
+                  <div className="d-flex align-items-center gap-2 gap-sm-3 flex-grow-1 min-w-0">
                     <div className="profile-menu-icon" style={{ background: 'rgba(34, 197, 94, 0.15)', color: '#22c55e' }}>
                       <i className="fa-solid fa-plus-circle"></i>
                     </div>
-                    <div>
-                      <div className="profile-menu-title">Deposit</div>
-                      <div className="profile-menu-desc">Fast UPI QR deposit</div>
+                    <div className="min-w-0">
+                      <div className="profile-menu-title text-truncate">Deposit</div>
+                      <div className="profile-menu-desc text-truncate">Fast UPI QR deposit</div>
                     </div>
                   </div>
-                  <i className="fa-solid fa-chevron-right text-secondary small"></i>
+                  <i className="fa-solid fa-chevron-right text-secondary small flex-shrink-0 ms-2"></i>
                 </Link>
 
                 <Link
@@ -702,16 +700,16 @@ export default function Layout() {
                   onClick={closeBootstrapOverlays}
                   className={`profile-menu-item ${location.pathname === '/referral' ? 'active' : ''}`}
                 >
-                  <div className="d-flex align-items-center gap-3">
+                  <div className="d-flex align-items-center gap-2 gap-sm-3 flex-grow-1 min-w-0">
                     <div className="profile-menu-icon" style={{ background: 'rgba(234, 179, 8, 0.15)', color: '#eab308' }}>
                       <i className="fa-solid fa-gift"></i>
                     </div>
-                    <div>
-                      <div className="profile-menu-title">Refer &amp; Earn</div>
-                      <div className="profile-menu-desc">Invite friends for bonus</div>
+                    <div className="min-w-0">
+                      <div className="profile-menu-title text-truncate">Refer &amp; Earn</div>
+                      <div className="profile-menu-desc text-truncate">Invite friends for bonus</div>
                     </div>
                   </div>
-                  <i className="fa-solid fa-chevron-right text-secondary small"></i>
+                  <i className="fa-solid fa-chevron-right text-secondary small flex-shrink-0 ms-2"></i>
                 </Link>
 
                 {(user.role === 'admin' || user.admin_role) && (
@@ -722,16 +720,16 @@ export default function Layout() {
                     onClick={closeBootstrapOverlays}
                     className="profile-menu-item"
                   >
-                    <div className="d-flex align-items-center gap-3">
+                    <div className="d-flex align-items-center gap-2 gap-sm-3 flex-grow-1 min-w-0">
                       <div className="profile-menu-icon" style={{ background: 'rgba(59, 130, 246, 0.15)', color: '#60a5fa' }}>
                         <i className="fa-solid fa-shield-halved"></i>
                       </div>
-                      <div>
-                        <div className="profile-menu-title">Admin Panel</div>
-                        <div className="profile-menu-desc">Manage site, bets &amp; controls</div>
+                      <div className="min-w-0">
+                        <div className="profile-menu-title text-truncate">Admin Panel</div>
+                        <div className="profile-menu-desc text-truncate">Manage site, bets &amp; controls</div>
                       </div>
                     </div>
-                    <i className="fa-solid fa-arrow-up-right-from-square text-secondary small"></i>
+                    <i className="fa-solid fa-arrow-up-right-from-square text-secondary small flex-shrink-0 ms-2"></i>
                   </a>
                 )}
               </div>
@@ -793,16 +791,16 @@ export default function Layout() {
                   { to: '/login', icon: 'fa-user-circle', bg: 'rgba(14, 165, 233, 0.15)', color: '#0ea5e9', title: 'My Profile', desc: 'Login to your account' },
                 ].map((item) => (
                   <Link key={item.title} to={item.to} onClick={closeBootstrapOverlays} className="profile-menu-item">
-                    <div className="d-flex align-items-center gap-3">
+                    <div className="d-flex align-items-center gap-2 gap-sm-3 flex-grow-1 min-w-0">
                       <div className="profile-menu-icon" style={{ background: item.bg, color: item.color }}>
                         <i className={`fa-solid ${item.icon}`}></i>
                       </div>
-                      <div>
-                        <div className="profile-menu-title">{item.title}</div>
-                        <div className="profile-menu-desc">{item.desc}</div>
+                      <div className="min-w-0">
+                        <div className="profile-menu-title text-truncate">{item.title}</div>
+                        <div className="profile-menu-desc text-truncate">{item.desc}</div>
                       </div>
                     </div>
-                    <i className="fa-solid fa-chevron-right text-secondary small"></i>
+                    <i className="fa-solid fa-chevron-right text-secondary small flex-shrink-0 ms-2"></i>
                   </Link>
                 ))}
               </div>

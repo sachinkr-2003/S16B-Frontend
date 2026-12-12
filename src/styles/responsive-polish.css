@@ -180,17 +180,84 @@ body {
 @media (max-width: 575.98px) {
   /* Header brand compact fit */
   .header-top-row {
-    padding: 7px 0;
+    padding: 6px 0;
+  }
+  .brand-wrapper svg {
+    width: 32px !important;
+    height: 32px !important;
   }
   .brand-title {
-    font-size: 1.15rem;
+    font-size: 1.05rem;
   }
   .brand-tagline {
-    font-size: 0.52rem;
+    font-size: 0.5rem;
+    letter-spacing: 0.7px;
+  }
+  body.is-game-active .brand-wrapper svg {
+    width: 26px !important;
+    height: 26px !important;
   }
   .btn-mobile-profile-trigger {
-    padding: 4px 10px;
-    gap: 6px;
+    padding: 3px 8px;
+    gap: 5px;
+  }
+  .user-avatar-mobile {
+    width: 22px;
+    height: 22px;
+    font-size: 0.66rem;
+  }
+  .user-name-mobile {
+    font-size: 0.75rem;
+    max-width: 68px;
+  }
+  .wallet-pill-mobile {
+    padding: 3px 8px;
+    gap: 4px;
+  }
+
+  /* 3-Line Mobile Profile Offcanvas Drawer Responsive Fit */
+  .mobile-profile-offcanvas {
+    width: min(88vw, 340px) !important;
+    max-width: 92vw !important;
+  }
+  .mobile-profile-offcanvas .offcanvas-header {
+    padding: 12px 14px !important;
+  }
+  .mobile-profile-offcanvas .offcanvas-body {
+    padding: 12px !important;
+  }
+  .mobile-profile-offcanvas .profile-offcanvas-usercard {
+    padding: 12px !important;
+    border-radius: 14px !important;
+    margin-bottom: 12px !important;
+  }
+  .mobile-profile-offcanvas .user-big-avatar {
+    width: 42px;
+    height: 42px;
+    font-size: 1.15rem;
+  }
+  .mobile-profile-offcanvas .profile-menu-item {
+    padding: 9px 10px !important;
+    border-radius: 12px !important;
+    margin-bottom: 6px !important;
+  }
+  .mobile-profile-offcanvas .profile-menu-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    font-size: 0.88rem;
+  }
+  .mobile-profile-offcanvas .profile-menu-title {
+    font-size: 0.84rem;
+  }
+  .mobile-profile-offcanvas .profile-menu-desc {
+    font-size: 0.68rem;
+  }
+  .mobile-profile-offcanvas a[href^="mailto:"] {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   /* Lobby console hero tightening */
@@ -312,17 +379,37 @@ body {
     padding: 12px !important;
   }
   .game-sheet-card {
-    padding: 8px 6px !important;
+    padding: 20px 8px 9px !important;
     border-radius: 12px !important;
+    gap: 8px !important;
+  }
+  .game-sheet-info {
+    min-width: 0;
+    flex: 1;
   }
   .game-sheet-icon {
-    width: 34px !important;
-    height: 34px !important;
-    font-size: 1rem !important;
-    margin-bottom: 4px !important;
+    width: 32px !important;
+    height: 32px !important;
+    font-size: 0.95rem !important;
+    margin-bottom: 0 !important;
   }
   .game-sheet-title {
-    font-size: 0.72rem !important;
+    font-size: 0.74rem !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .game-sheet-tag {
+    font-size: 0.64rem !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .game-sheet-badge {
+    top: 5px !important;
+    right: 6px !important;
+    font-size: 0.54rem !important;
+    padding: 1px 5px !important;
   }
 
   /* Lottery compact slots & hero */

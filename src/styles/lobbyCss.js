@@ -1120,40 +1120,49 @@ body {
         border-radius: 14px !important;
     }
     .card-art-banner {
-        height: 76px !important;
-        padding: 8px !important;
+        min-height: 0 !important;
+        height: auto !important;
+        padding: 9px 9px 10px !important;
     }
-    .status-pill-glass {
+    .card-art-banner::after {
+        height: 26px !important;
+    }
+    .game-status-chip {
         font-size: 0.56rem !important;
-        padding: 2px 6px !important;
-        top: 6px !important;
-        right: 6px !important;
+        padding: 2px 7px !important;
+        gap: 4px !important;
+        max-width: 100%;
+    }
+    .game-cat-chip {
+        display: none !important;
     }
     .game-3d-icon-box {
-        width: 40px !important;
-        height: 40px !important;
-        border-radius: 11px !important;
-        font-size: 1.15rem !important;
+        width: 34px !important;
+        height: 34px !important;
+        border-radius: 10px !important;
+        font-size: 1rem !important;
+        margin-bottom: 6px !important;
     }
+    .card-content-area,
     .luxury-game-card > div:not(.card-art-banner),
     .luxury-game-card .card-body,
     .luxury-game-card .p-3,
     .luxury-game-card .p-4 {
-        padding: 9px 8px !important;
+        padding: 8px 9px 9px !important;
     }
     .luxury-game-card h4,
     .luxury-game-card h5,
     .luxury-game-card h6,
     .luxury-game-card .game-card-title,
     .luxury-game-card .fw-bold.fs-5 {
-        font-size: 0.82rem !important;
+        font-size: 0.84rem !important;
         line-height: 1.2 !important;
-        margin-bottom: 4px !important;
+        margin-bottom: 2px !important;
     }
     .game-card-desc {
-        font-size: 0.68rem !important;
+        font-size: 0.67rem !important;
         line-height: 1.25 !important;
-        margin-bottom: 6px !important;
+        margin-bottom: 7px !important;
         min-height: 0 !important;
         display: -webkit-box;
         -webkit-line-clamp: 2;
@@ -1164,15 +1173,48 @@ body {
         display: none !important;
     }
     .game-metrics-bar {
-        padding: 5px 6px !important;
-        margin-bottom: 8px !important;
-        border-radius: 8px !important;
+        padding: 5px 7px !important;
+        margin-bottom: 7px !important;
+        border-radius: 9px !important;
         font-size: 0.64rem !important;
         gap: 4px !important;
     }
-    .btn-luxury-play {
-        padding: 6px 8px !important;
-        font-size: 0.72rem !important;
+    .metric-label {
+        font-size: 0.54rem !important;
+        letter-spacing: 0.3px !important;
+        margin-bottom: 1px !important;
+    }
+    .payout-badge {
+        font-size: 0.7rem !important;
+    }
+    .players-online-count {
+        font-size: 0.68rem !important;
+        gap: 4px !important;
+        justify-content: flex-end;
+    }
+    .players-online-count > span:last-child {
+        display: none !important;
+    }
+    .btn-luxury-play,
+    .btn-luxury-next,
+    .btn-luxury-disabled {
+        padding: 6px 10px !important;
+        font-size: 0.7rem !important;
         border-radius: 10px !important;
+        letter-spacing: 0.3px !important;
+    }
+    .btn-luxury-play .btn-icon-arrow {
+        width: 20px !important;
+        height: 20px !important;
+        font-size: 0.62rem !important;
+    }
+    .dock-action-tile > div:last-child {
+        min-width: 0;
+    }
+    .dock-action-tile .fw-bold {
+        font-size: 0.78rem !important;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
     }
 }`;
