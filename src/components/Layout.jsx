@@ -1,9 +1,9 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import S16BLogo, { S16BMark } from './S16BLogo';
 import { applyRouteSeo } from '../utils/seo';
-import { swalConfirm } from '../utils/swal';
+import { swalConfirm, swalToast } from '../utils/swal';
 
 const ADMIN_PORTAL_URL = import.meta.env.VITE_ADMIN_URL || 'http://localhost:5174';
 
@@ -115,6 +115,7 @@ function closeBootstrapOverlays() {
 
 export default function Layout() {
   const { user, balance, siteConfig, flash, clearFlash, logout } = useAuth();
+  const [supportOpen, setSupportOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -464,7 +465,15 @@ export default function Layout() {
               </li>
               <li className="footer-divider">|</li>
               <li>
-                <a href="#contact">Contact Us</a>
+                <a
+                  href="#contact"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    setSupportOpen(true);
+                  }}
+                >
+                  Contact Us
+                </a>
               </li>
             </ul>
 
@@ -473,22 +482,126 @@ export default function Layout() {
         </div>
       </footer>
 
-      {/* Floating Support Widget (Email) */}
+      {/* Floating 24x7 Support Pill */}
       <div className="floating-support-container" id="floatingSupportWidget">
-        <a
-          href={`mailto:${supportEmail}?subject=${emailSubject}`}
-          className="floating-support-btn btn-floating-email"
-          title={`Email: ${supportEmail}`}
-          target="_blank"
-          rel="noopener noreferrer"
+        <button
+          type="button"
+          onClick={() => setSupportOpen(true)}
+          className="floating-support-btn btn-floating-support"
+          aria-label="Open 24x7 Support"
           id="floatingEmailBtn"
         >
-          <span className="floating-support-label">{supportEmail}</span>
           <span className="floating-support-icon">
-            <i className="fa-solid fa-envelope"></i>
+            <i className="fa-solid fa-headset"></i>
+            <span className="support-online-dot" aria-hidden="true"></span>
           </span>
-        </a>
+          <span className="floating-support-label">Support</span>
+        </button>
       </div>
+
+      {/* Responsive 24x7 Support Desk Modal */}
+      {supportOpen && (
+        <div
+          className="support-modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="supportDeskTitle"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setSupportOpen(false);
+          }}
+        >
+          <div className="support-modal-card">
+            <div className="support-modal-header">
+              <div className="d-flex align-items-center gap-2 min-w-0">
+                <S16BMark size={34} />
+                <div className="min-w-0">
+                  <div className="d-flex align-items-center gap-2">
+                    <h5 id="supportDeskTitle" className="fw-bold text-white mb-0 text-truncate" style={{ fontSize: '1rem', fontFamily: "'Outfit', sans-serif" }}>
+                      {siteName} Support Desk
+                    </h5>
+                    <span className="badge rounded-pill bg-success bg-opacity-25 text-success border border-success border-opacity-50" style={{ fontSize: '0.62rem' }}>
+                      24x7 LIVE
+                    </span>
+                  </div>
+                  <div className="text-secondary text-truncate" style={{ fontSize: '0.72rem' }}>
+                    Fast help for deposits, withdrawals &amp; rounds
+                  </div>
+                </div>
+              </div>
+              <button
+                type="button"
+                className="btn-close btn-close-white flex-shrink-0"
+                aria-label="Close support dialog"
+                onClick={() => setSupportOpen(false)}
+              ></button>
+            </div>
+
+            <div className="support-modal-body">
+              <div className="support-email-card">
+                <div className="d-flex align-items-center justify-content-between gap-2 mb-2">
+                  <span className="text-uppercase text-info fw-bold" style={{ fontSize: '0.68rem', letterSpacing: '0.6px' }}>
+                    Official Support Email
+                  </span>
+                  <span className="text-success fw-semibold" style={{ fontSize: '0.7rem' }}>
+                    <i className="fa-solid fa-bolt me-1"></i>Quick Reply
+                  </span>
+                </div>
+                <div className="font-monospace fw-bold text-white text-break mb-3" style={{ fontSize: '0.9rem' }}>
+                  {supportEmail}
+                </div>
+                <div className="row g-2">
+                  <div className="col-6">
+                    <button
+                      type="button"
+                      className="btn btn-sm w-100 fw-bold text-white rounded-3 py-2"
+                      style={{ background: 'rgba(56, 189, 248, 0.18)', border: '1px solid rgba(56, 189, 248, 0.4)' }}
+                      onClick={async () => {
+                        try {
+                          await navigator.clipboard.writeText(supportEmail);
+                          swalToast('Support email copied!', 'success');
+                        } catch {
+                          swalToast(supportEmail, 'info');
+                        }
+                      }}
+                    >
+                      <i className="fa-regular fa-copy me-1"></i> Copy Email
+                    </button>
+                  </div>
+                  <div className="col-6">
+                    <a
+                      href={`mailto:${supportEmail}?subject=${emailSubject}${
+                        user ? `&body=${encodeURIComponent(`Player: ${user.name || ''} (${user.phone || user.id || ''})\nIssue: `)}` : ''
+                      }`}
+                      className="btn btn-sm w-100 fw-bold text-white rounded-3 py-2"
+                      style={{ background: 'linear-gradient(135deg, #0284c7, #10b981)', border: 'none' }}
+                    >
+                      <i className="fa-solid fa-paper-plane me-1"></i> Send Email
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <div className="d-flex flex-column gap-2 mt-3">
+                <div className="text-uppercase text-secondary fw-bold" style={{ fontSize: '0.68rem', letterSpacing: '0.5px' }}>
+                  Quick Help Guide
+                </div>
+                <details className="support-faq-item">
+                  <summary>Deposit pending or UTR issue?</summary>
+                  <p>Check Passbook &gt; Deposit status. Keep your 12-digit UTR &amp; payment screenshot ready and email support with your registered mobile number.</p>
+                </details>
+                <details className="support-faq-item">
+                  <summary>Withdrawal processing time?</summary>
+                  <p>Withdrawals are reviewed by admin and settled directly to your saved UPI ID / Bank account. Track live status inside Wallet &gt; Passbook.</p>
+                </details>
+                <details className="support-faq-item">
+                  <summary>Game bet or payout query?</summary>
+                  <p>Open My Bets to copy your Round / Period ID and share it via email so our team can verify your ticket immediately.</p>
+                </details>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Mobile & Tablet Sticky Bottom Nav Bar */}
       <div className="mobile-bottom-nav d-lg-none" id="mobileBottomNav">
@@ -811,9 +924,17 @@ export default function Layout() {
           <div className="mt-3 p-3 rounded-3 text-center" style={{ background: 'rgba(255, 255, 255, 0.02)', border: '1px solid rgba(255, 255, 255, 0.05)' }}>
             <div className="small text-secondary mb-1">Need help? 24/7 Customer Care</div>
             <div className="d-flex justify-content-center gap-2">
-              <a href={`mailto:${supportEmail}`} className="btn btn-sm btn-outline-info rounded-pill px-3 py-1" style={{ fontSize: '0.76rem' }}>
-                <i className="fa-solid fa-envelope me-1"></i> {supportEmail}
-              </a>
+              <button
+                type="button"
+                onClick={() => {
+                  closeBootstrapOverlays();
+                  setSupportOpen(true);
+                }}
+                className="btn btn-sm btn-outline-info rounded-pill px-3 py-1"
+                style={{ fontSize: '0.76rem' }}
+              >
+                <i className="fa-solid fa-headset me-1"></i> {supportEmail}
+              </button>
             </div>
           </div>
         </div>
