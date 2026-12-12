@@ -3,7 +3,7 @@ const isLocalHost =
   typeof window !== 'undefined' &&
   /^(localhost|127\.0\.0\.1|192\.168\.\d+\.\d+|10\.\d+\.\d+\.\d+)$/i.test(window.location.hostname);
 
-export const API_BASE = ENV_API_BASE || (isLocalHost ? '' : 'https://s16b-backend.onrender.com');
+export const API_BASE = ENV_API_BASE || (isLocalHost ? '' : 'https://s16b-api.paynex.co.in');
 
 export const getToken = () => localStorage.getItem('s16b_player_token') || '';
 export const setToken = (token) => {
