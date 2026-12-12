@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { S16BMark } from '../components/S16BLogo';
 import { apiFetch } from '../utils/api';
 import { swalToast } from '../utils/swal';
 
@@ -90,8 +91,8 @@ export default function AuthPage({ defaultMode = 'login' }) {
           <div className="col-md-6 col-lg-5">
             <div className="card border-0 shadow-lg rounded-4 overflow-hidden">
               <div className="p-4 text-white text-center" style={{ background: 'linear-gradient(135deg, #09192f 0%, #153965 100%)' }}>
-                <div className="d-inline-flex p-3 rounded-circle bg-white bg-opacity-20 mb-3 shadow-sm">
-                  <i className="fa-solid fa-user-plus text-info fs-2"></i>
+                <div className="mb-2 d-flex justify-content-center">
+                  <S16BMark size={54} />
                 </div>
                 <h4 className="fw-bold mb-1">Player Registration</h4>
                 <p className="text-white-50 small mb-0">Create your S16B player account instantly</p>
@@ -180,6 +181,9 @@ export default function AuthPage({ defaultMode = 'login' }) {
 
           <div className="card border-0 shadow-lg rounded-4 overflow-hidden">
             <div className="p-4 text-center text-white position-relative" style={{ background: 'linear-gradient(135deg, #09192f 0%, #153965 100%)' }}>
+              <div className="mb-2 d-flex justify-content-center">
+                <S16BMark size={52} />
+              </div>
               <span className="badge bg-success bg-opacity-75 text-white px-3 py-1 rounded-pill mb-2 small fw-bold">
                 <i className="fa-solid fa-gamepad me-1"></i> PLAYER PORTAL
               </span>

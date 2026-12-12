@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /wallet/
+Disallow: /my-bets
+Disallow: /referral
+Disallow: /api/
+
+Sitemap: https://s16b.paynex.co.in/sitemap.xml

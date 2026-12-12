@@ -1,31 +1,11 @@
 import { useEffect } from 'react';
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import S16BLogo, { S16BMark } from './S16BLogo';
+import { applyRouteSeo } from '../utils/seo';
 import { swalConfirm } from '../utils/swal';
 
 const ADMIN_PORTAL_URL = import.meta.env.VITE_ADMIN_URL || 'http://localhost:5174';
-
-const PAGE_TITLES = [
-  ['/', 'S16B - Live Casino, Lottery, Aviator & Sports'],
-  ['/login', 'Player Login - S16B'],
-  ['/register', 'Player Registration - S16B'],
-  ['/lottery', '2-Digit Hourly Lottery - S16B'],
-  ['/wingo', 'WinGo Color Prediction - S16B'],
-  ['/andar-bahar', 'Andar Bahar Live - S16B'],
-  ['/aviator', 'Aviator Live Crash - S16B'],
-  ['/mines', 'Mines 5x5 Arcade - S16B'],
-  ['/vortex', 'Vortex Elemental Wheel - S16B'],
-  ['/teen-patti', '20-20 Teen Patti - S16B'],
-  ['/dragon-tiger', 'Dragon Tiger Live - S16B'],
-  ['/roulette', 'European Roulette 36x - S16B'],
-  ['/horse-racing', 'Horse Racing Derby - S16B'],
-  ['/sports/cricket', 'Cricket Live Exchange - S16B'],
-  ['/my-bets', 'My Bets History - S16B'],
-  ['/wallet/deposit', 'Deposit Funds - S16B'],
-  ['/wallet/withdraw', 'Withdraw Funds - S16B'],
-  ['/wallet/transactions', 'Passbook & Transactions - S16B'],
-  ['/referral', 'Refer & Earn - S16B'],
-];
 
 const GAME_ROUTES = [
   '/aviator',
@@ -144,8 +124,7 @@ export default function Layout() {
   );
 
   useEffect(() => {
-    const matched = PAGE_TITLES.find(([p]) => (p === '/' ? location.pathname === '/' : location.pathname.startsWith(p)));
-    document.title = matched ? matched[1] : `${siteConfig?.site_name || 'S16B'} - Play Live Casino & Sports`;
+    applyRouteSeo(location.pathname, siteConfig?.site_name || 'S16B');
   }, [location.pathname, siteConfig?.site_name]);
 
   useEffect(() => {
@@ -190,19 +169,8 @@ export default function Layout() {
           <div className="container-xl">
             <div className="d-flex align-items-center justify-content-between gap-3">
               {/* Left: Brand Logo & Tagline */}
-              <Link to="/" className="brand-wrapper text-decoration-none">
-                <div className="logo-bars">
-                  <div className="logo-bar b1"></div>
-                  <div className="logo-bar b2"></div>
-                  <div className="logo-bar b3"></div>
-                </div>
-                <div className="brand-text">
-                  <div className="brand-title">
-                    <span className="brand-vijay">S16</span>
-                    <span className="brand-bhagya">B</span>
-                  </div>
-                  <div className="brand-tagline">CLEAR • FAST • RELIABLE</div>
-                </div>
+              <Link to="/" className="brand-wrapper text-decoration-none" aria-label="S16B Home">
+                <S16BLogo variant="header" siteName={siteName} />
               </Link>
 
               {/* Right Desktop */}
@@ -479,17 +447,7 @@ export default function Layout() {
         <div className="container-xl">
           <div className="footer-content-row">
             <div className="footer-brand-group">
-              <div className="logo-bars" style={{ height: '22px' }}>
-                <div className="logo-bar b1" style={{ height: '12px' }}></div>
-                <div className="logo-bar b2" style={{ height: '17px' }}></div>
-                <div className="logo-bar b3" style={{ height: '22px' }}></div>
-              </div>
-              <div>
-                <div className="footer-brand-title">
-                  S16<span>B</span>
-                </div>
-                <div className="footer-tagline">CLEAR • FAST • RELIABLE</div>
-              </div>
+              <S16BLogo variant="footer" siteName={siteName} />
             </div>
 
             <ul className="footer-links">
@@ -793,10 +751,8 @@ export default function Layout() {
           ) : (
             <>
               <div className="profile-offcanvas-usercard mb-3 text-center py-4">
-                <div className="logo-bars mx-auto mb-2" style={{ height: '24px', justifyContent: 'center' }}>
-                  <div className="logo-bar b1" style={{ height: '14px' }}></div>
-                  <div className="logo-bar b2" style={{ height: '19px' }}></div>
-                  <div className="logo-bar b3" style={{ height: '24px' }}></div>
+                <div className="mb-2 d-flex justify-content-center">
+                  <S16BMark size={44} />
                 </div>
                 <h5 className="fw-bold text-white mb-1" style={{ fontFamily: "'Outfit', sans-serif" }}>
                   S16B

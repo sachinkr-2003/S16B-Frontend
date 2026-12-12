@@ -1,0 +1,17 @@
+{
+  "name": "S16B - Live Casino, Lottery & Aviator",
+  "short_name": "S16B",
+  "description": "Play Live Casino, Aviator Crash, WinGo Color, 2-Digit Lottery, Mines, Vortex, Teen Patti, Dragon Tiger, Roulette & Horse Racing on S16B.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#071326",
+  "theme_color": "#0b162a",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

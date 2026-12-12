@@ -568,6 +568,7 @@ export default function LobbyPage() {
 
   return (
     <div className="container-xl py-3 py-md-4">
+      <h1 className="visually-hidden">S16B - Live Casino, Aviator Crash, WinGo Color, 2D Lottery &amp; Instant Arcade Games</h1>
       <style>{LOBBY_CSS}</style>
 
       {/* 1. INTERACTIVE GAME CONSOLE HERO */}
