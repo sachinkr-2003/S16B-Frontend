@@ -6,7 +6,8 @@ export const ROUTE_SEO = [
     title: 'S16B - Live Casino, Aviator Crash, WinGo & 2D Lottery',
     description:
       'Play Aviator Crash, WinGo Color Prediction, 2-Digit Hourly Lottery, Mines 5x5, Vortex, Teen Patti, Dragon Tiger, Andar Bahar, Roulette & Horse Racing on S16B.',
-    robots: 'index, follow',
+    keywords: 'S16B, S16B Gaming, Aviator Crash, WinGo Color Prediction, 2-Digit Lottery, Mines, Dragon Tiger, Teen Patti, Roulette',
+    robots: 'index, follow, max-snippet:-1, max-image-preview:large',
   },
   {
     path: '/login',
@@ -157,6 +158,7 @@ export function applyRouteSeo(pathname, siteName = 'S16B') {
 
   document.title = title;
   upsertMeta('name', 'description', description);
+  if (matched?.keywords) upsertMeta('name', 'keywords', matched.keywords.replace(/S16B/g, siteName || 'S16B'));
   upsertMeta('name', 'robots', robots);
   upsertMeta('property', 'og:title', title);
   upsertMeta('property', 'og:description', description);

@@ -1035,6 +1035,55 @@ export default function LobbyPage() {
         </div>
       </div>
 
+      {/* 6. SEO Overview & FAQ Section */}
+      <section
+        aria-label="About S16B and Frequently Asked Questions"
+        className="rounded-4 p-3 p-md-4 mb-3"
+        style={{ background: '#0b1528', border: '1px solid rgba(56, 189, 248, 0.14)' }}
+      >
+        <div className="row g-3 align-items-start">
+          <div className="col-lg-5">
+            <h2 className="h6 fw-bold text-white mb-2">
+              <i className="fa-solid fa-shield-halved text-info me-2"></i>About S16B Live Gaming Arena
+            </h2>
+            <p className="text-white-50 small mb-0" style={{ lineHeight: 1.55 }}>
+              S16B brings Aviator Crash, WinGo Color Prediction, 2-Digit Hourly Lottery (90X), Mines 5x5, Vortex Wheel,
+              Dragon Tiger, 20-20 Teen Patti, Andar Bahar, European Roulette, and Horse Racing Derby into one unified,
+              mobile-friendly platform with real-time IST settlements and instant wallet tracking.
+            </p>
+          </div>
+          <div className="col-lg-7">
+            <h3 className="h6 fw-bold text-white mb-2">Frequently Asked Questions</h3>
+            <div className="d-flex flex-column gap-2">
+              <details className="rounded-3 px-3 py-2" style={{ background: 'rgba(15, 23, 42, 0.7)', border: '1px solid rgba(148, 163, 184, 0.15)' }}>
+                <summary className="small fw-semibold text-white" style={{ cursor: 'pointer' }}>What games can I play on S16B?</summary>
+                <p className="text-white-50 small mb-0 mt-1">
+                  S16B offers Aviator Live Crash, WinGo Color Prediction (30s, 1m, 3m, 5m), 2-Digit Hourly Lottery (90X), Mines 5x5, Vortex Wheel, Dragon Tiger, 20-20 Teen Patti, Andar Bahar, European Roulette 36x, and Horse Racing Derby.
+                </p>
+              </details>
+              <details className="rounded-3 px-3 py-2" style={{ background: 'rgba(15, 23, 42, 0.7)', border: '1px solid rgba(148, 163, 184, 0.15)' }}>
+                <summary className="small fw-semibold text-white" style={{ cursor: 'pointer' }}>How fast are deposits and payouts on S16B?</summary>
+                <p className="text-white-50 small mb-0 mt-1">
+                  Game rounds settle automatically in real time in your unified S16B wallet, with UPI/QR deposits and bank/UPI withdrawal tracking directly in your passbook.
+                </p>
+              </details>
+              <details className="rounded-3 px-3 py-2" style={{ background: 'rgba(15, 23, 42, 0.7)', border: '1px solid rgba(148, 163, 184, 0.15)' }}>
+                <summary className="small fw-semibold text-white" style={{ cursor: 'pointer' }}>Does S16B use IST timings for Lottery and WinGo rounds?</summary>
+                <p className="text-white-50 small mb-0 mt-1">
+                  Yes, all hourly 2-Digit Lottery slots (XA to XJ) and WinGo prediction rounds follow Indian Standard Time (IST).
+                </p>
+              </details>
+              <details className="rounded-3 px-3 py-2" style={{ background: 'rgba(15, 23, 42, 0.7)', border: '1px solid rgba(148, 163, 184, 0.15)' }}>
+                <summary className="small fw-semibold text-white" style={{ cursor: 'pointer' }}>How do I start playing on S16B?</summary>
+                <p className="text-white-50 small mb-0 mt-1">
+                  Register or log in on S16B, add funds via UPI/QR from the Deposit section, and choose any live arena game to play immediately.
+                </p>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Modal for Next Game Announcement */}
       <div className="modal fade" id="nextGameModal" tabIndex="-1" aria-hidden="true">
         <div className="modal-dialog modal-dialog-centered">
