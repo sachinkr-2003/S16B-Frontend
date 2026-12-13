@@ -257,6 +257,11 @@ export default function Layout() {
                             <i className="fa-solid fa-clock-rotate-left me-2 text-secondary"></i>Passbook / Transactions
                           </Link>
                         </li>
+                        <li>
+                          <Link className="dropdown-item py-2 rounded-2" to="/security">
+                            <i className="fa-solid fa-shield-halved me-2 text-success"></i>Security &amp; Passwords
+                          </Link>
+                        </li>
                         {(user.role === 'admin' || user.admin_role) && (
                           <li>
                             <a
@@ -868,6 +873,23 @@ export default function Layout() {
                     <div className="min-w-0">
                       <div className="profile-menu-title text-truncate">Refer &amp; Earn</div>
                       <div className="profile-menu-desc text-truncate">Invite friends for bonus</div>
+                    </div>
+                  </div>
+                  <i className="fa-solid fa-chevron-right text-secondary small flex-shrink-0 ms-2"></i>
+                </Link>
+
+                <Link
+                  to="/security"
+                  onClick={closeBootstrapOverlays}
+                  className={`profile-menu-item ${location.pathname === '/security' ? 'active' : ''}`}
+                >
+                  <div className="d-flex align-items-center gap-2 gap-sm-3 flex-grow-1 min-w-0">
+                    <div className="profile-menu-icon" style={{ background: 'rgba(16, 185, 129, 0.15)', color: '#10b981' }}>
+                      <i className="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <div className="min-w-0">
+                      <div className="profile-menu-title text-truncate">Security &amp; Passwords</div>
+                      <div className="profile-menu-desc text-truncate">Login &amp; payment password</div>
                     </div>
                   </div>
                   <i className="fa-solid fa-chevron-right text-secondary small flex-shrink-0 ms-2"></i>

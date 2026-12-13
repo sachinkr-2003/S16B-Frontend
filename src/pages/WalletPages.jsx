@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import PaymentPasswordBlock from '../components/PaymentPasswordBlock';
 import { apiFetch, uploadUrl } from '../utils/api';
 import { swalAlert, swalToast } from '../utils/swal';
 
@@ -68,6 +69,7 @@ export function DepositPage() {
   const [utr, setUtr] = useState('');
   const [file, setFile] = useState(null);
   const [previewUrl, setPreviewUrl] = useState('');
+  const [paymentPassword, setPaymentPassword] = useState('');
   const [msg, setMsg] = useState(null);
   const [fieldErr, setFieldErr] = useState({});
   const [loading, setLoading] = useState(false);
@@ -131,8 +133,15 @@ export function DepositPage() {
     if (!file) {
       errs.screenshot = 'Please upload your payment screenshot receipt.';
     }
+    const hasPayPass = Boolean(user?.has_payment_password || info?.has_payment_password);
+    if (!hasPayPass) {
+      errs.paymentPassword = 'Please create your Payment Password first.';
+    } else if (!paymentPassword.trim()) {
+      errs.paymentPassword = 'Please enter your Payment Password to verify this deposit.';
+    }
     if (Object.keys(errs).length > 0) {
       setFieldErr(errs);
+      if (errs.paymentPassword) swalToast(errs.paymentPassword, 'error');
       return;
     }
     setFieldErr({});
@@ -141,6 +150,7 @@ export function DepositPage() {
       const fd = new FormData();
       fd.append('amount', amount);
       fd.append('utr_number', utr.trim());
+      fd.append('payment_password', paymentPassword);
       if (selectedQr) {
         fd.append('payment_qr_id', selectedQr.id);
         fd.append('payment_platform', selectedQr.platform_name);
@@ -158,6 +168,7 @@ export function DepositPage() {
         setUtr('');
         setFile(null);
         setPreviewUrl('');
+        setPaymentPassword('');
         loadInfo();
       } else {
         swalToast(resMsg, 'error');
@@ -471,6 +482,17 @@ export function DepositPage() {
                       </div>
                     ) : null}
                   </div>
+
+                  <PaymentPasswordBlock
+                    hasPaymentPassword={Boolean(user?.has_payment_password || info?.has_payment_password)}
+                    paymentPassword={paymentPassword}
+                    onChange={(v) => {
+                      setPaymentPassword(v);
+                      setFieldErr((p) => ({ ...p, paymentPassword: '' }));
+                    }}
+                    errorText={fieldErr.paymentPassword}
+                    inputId="depositPaymentPassword"
+                  />
                 </div>
 
                 <div className="mt-4">
@@ -568,6 +590,7 @@ export function WithdrawPage() {
   const [remarks, setRemarks] = useState('');
   const [qrFile, setQrFile] = useState(null);
   const [qrPreview, setQrPreview] = useState('');
+  const [paymentPassword, setPaymentPassword] = useState('');
   const [modalImg, setModalImg] = useState(null);
   const [msg, setMsg] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -619,6 +642,19 @@ export function WithdrawPage() {
       swalToast(warn, 'error');
       return;
     }
+    const hasPayPass = Boolean(user?.has_payment_password || info?.has_payment_password);
+    if (!hasPayPass) {
+      const warn = 'Please create your Payment Password first before submitting withdrawal.';
+      setMsg({ type: 'error', text: warn });
+      swalToast(warn, 'error');
+      return;
+    }
+    if (!paymentPassword.trim()) {
+      const warn = 'Please enter your Payment Password to verify this withdrawal.';
+      setMsg({ type: 'error', text: warn });
+      swalToast(warn, 'error');
+      return;
+    }
     setLoading(true);
     try {
       const fd = new FormData();
@@ -628,6 +664,7 @@ export function WithdrawPage() {
       fd.append('account_number', accNum.trim());
       fd.append('ifsc_code', ifsc.trim().toUpperCase());
       fd.append('account_details', remarks.trim());
+      fd.append('payment_password', paymentPassword);
       if (qrFile) fd.append('qr_code', qrFile);
 
       const { ok, data } = await apiFetch('/api/wallet/withdraw', { method: 'POST', body: fd });
@@ -640,6 +677,7 @@ export function WithdrawPage() {
         setRemarks('');
         setQrFile(null);
         setQrPreview('');
+        setPaymentPassword('');
         loadInfo();
       } else {
         swalToast(resMsg, 'error');
@@ -886,6 +924,13 @@ export function WithdrawPage() {
                     </label>
                     <input type="text" className="form-control bg-light" placeholder="Bank name or transfer note" value={remarks} onChange={(e) => setRemarks(e.target.value)} />
                   </div>
+
+                  <PaymentPasswordBlock
+                    hasPaymentPassword={Boolean(user?.has_payment_password || info?.has_payment_password)}
+                    paymentPassword={paymentPassword}
+                    onChange={setPaymentPassword}
+                    inputId="withdrawPaymentPassword"
+                  />
                 </div>
 
                 <div className="mt-4">

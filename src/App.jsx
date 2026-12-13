@@ -5,6 +5,7 @@ import AuthPage from './pages/AuthPage';
 import LobbyPage from './pages/LobbyPage';
 import MyBetsPage from './pages/MyBetsPage';
 import ReferralPage from './pages/ReferralPage';
+import SecurityPage from './pages/SecurityPage';
 import { DepositPage, TransactionsPage, WithdrawPage } from './pages/WalletPages';
 import AndarBaharPage from './pages/games/AndarBaharPage';
 import AviatorPage from './pages/games/AviatorPage';
@@ -45,6 +46,7 @@ export default function App() {
             <Route path="/wallet/withdraw" element={<WithdrawPage />} />
             <Route path="/wallet/transactions" element={<TransactionsPage />} />
             <Route path="/referral" element={<ReferralPage />} />
+            <Route path="/security" element={<SecurityPage />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Route>
         </Routes>

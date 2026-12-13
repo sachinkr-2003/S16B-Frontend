@@ -117,6 +117,12 @@ export const ROUTE_SEO = [
     description: 'Invite friends to S16B and earn referral rewards.',
     robots: 'noindex, nofollow',
   },
+  {
+    path: '/security',
+    title: 'Security & Passwords - S16B',
+    description: 'Manage your S16B login password and transaction payment password.',
+    robots: 'noindex, nofollow',
+  },
 ];
 
 function upsertMeta(attrName, attrValue, content) {
