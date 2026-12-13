@@ -419,6 +419,7 @@
     display: flex;
     flex-direction: column;
     align-items: flex-end;
+    gap: 8px;
 }
 .floating-support-btn {
     display: inline-flex;
@@ -439,6 +440,10 @@
 .btn-floating-support,
 .btn-floating-email {
     background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 55%, #10b981 100%);
+}
+.btn-floating-telegram {
+    background: linear-gradient(135deg, #0088cc 0%, #0ea5e9 100%);
+    text-decoration: none;
 }
 .floating-support-icon {
     width: 34px;

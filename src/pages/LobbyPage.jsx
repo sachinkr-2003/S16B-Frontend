@@ -1033,6 +1033,40 @@ export default function LobbyPage() {
             </a>
           </div>
         </div>
+
+        <div
+          className="mt-3 p-2 p-sm-3 rounded-4 d-flex flex-wrap align-items-center justify-content-between gap-2"
+          style={{
+            background: 'linear-gradient(135deg, rgba(0, 136, 204, 0.2), rgba(14, 165, 233, 0.08))',
+            border: '1px solid rgba(56, 189, 248, 0.35)',
+          }}
+        >
+          <div className="d-flex align-items-center gap-2 gap-sm-3 min-w-0">
+            <div
+              className="dock-tile-icon text-white"
+              style={{ background: 'linear-gradient(135deg, #0088cc, #0ea5e9)', boxShadow: '0 4px 14px rgba(14, 165, 233, 0.4)' }}
+            >
+              <i className="fa-brands fa-telegram fs-4"></i>
+            </div>
+            <div className="min-w-0">
+              <div className="fw-bold small text-white text-truncate">
+                Join Official Telegram <span className="text-info">@S16BGamingOfficial</span>
+              </div>
+              <div className="text-white-50 text-truncate" style={{ fontSize: '0.72rem' }}>
+                Live game updates, announcements &amp; instant community support
+              </div>
+            </div>
+          </div>
+          <a
+            href="https://t.me/S16BGamingOfficial"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-sm fw-bold text-white rounded-pill px-3 py-2 flex-shrink-0 ms-auto"
+            style={{ background: 'linear-gradient(135deg, #0088cc, #0ea5e9)', boxShadow: '0 4px 14px rgba(0, 136, 204, 0.4)' }}
+          >
+            <i className="fa-brands fa-telegram me-1"></i> Join Channel
+          </a>
+        </div>
       </div>
 
       {/* 6. SEO Overview & FAQ Section */}

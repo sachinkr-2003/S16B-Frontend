@@ -6,6 +6,7 @@ import { applyRouteSeo } from '../utils/seo';
 import { swalConfirm, swalToast } from '../utils/swal';
 
 const ADMIN_PORTAL_URL = import.meta.env.VITE_ADMIN_URL || 'http://localhost:5174';
+const TELEGRAM_URL = 'https://t.me/S16BGamingOfficial';
 
 const GAME_ROUTES = [
   '/aviator',
@@ -475,6 +476,12 @@ export default function Layout() {
                   Contact Us
                 </a>
               </li>
+              <li className="footer-divider">|</li>
+              <li>
+                <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer">
+                  <i className="fa-brands fa-telegram text-info me-1"></i>Telegram
+                </a>
+              </li>
             </ul>
 
             <div className="footer-tz">— ALL TIMES IN INDIAN STANDARD TIME (IST)</div>
@@ -482,8 +489,20 @@ export default function Layout() {
         </div>
       </footer>
 
-      {/* Floating 24x7 Support Pill */}
+      {/* Floating Official Telegram & 24x7 Support Pills */}
       <div className="floating-support-container" id="floatingSupportWidget">
+        <a
+          href={TELEGRAM_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="floating-support-btn btn-floating-telegram"
+          aria-label="Join S16B Official Telegram"
+        >
+          <span className="floating-support-icon">
+            <i className="fa-brands fa-telegram"></i>
+          </span>
+          <span className="floating-support-label">Telegram</span>
+        </a>
         <button
           type="button"
           onClick={() => setSupportOpen(true)}
@@ -537,6 +556,35 @@ export default function Layout() {
             </div>
 
             <div className="support-modal-body">
+              <div
+                className="support-email-card mb-3"
+                style={{ background: 'linear-gradient(135deg, rgba(0, 136, 204, 0.18), rgba(14, 165, 233, 0.08))', borderColor: 'rgba(56, 189, 248, 0.35)' }}
+              >
+                <div className="d-flex align-items-center justify-content-between gap-2 mb-1">
+                  <span className="text-uppercase text-info fw-bold" style={{ fontSize: '0.68rem', letterSpacing: '0.6px' }}>
+                    <i className="fa-brands fa-telegram me-1"></i>Official Telegram Channel
+                  </span>
+                  <span className="badge rounded-pill bg-info bg-opacity-25 text-info" style={{ fontSize: '0.62rem' }}>
+                    JOIN NOW
+                  </span>
+                </div>
+                <div className="fw-bold text-white mb-1" style={{ fontSize: '0.92rem' }}>
+                  @S16BGamingOfficial
+                </div>
+                <div className="text-white-50 mb-2" style={{ fontSize: '0.74rem' }}>
+                  Live round updates, giveaway alerts, &amp; instant community notices
+                </div>
+                <a
+                  href={TELEGRAM_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-sm w-100 fw-bold text-white rounded-3 py-2"
+                  style={{ background: 'linear-gradient(135deg, #0088cc, #0ea5e9)', border: 'none' }}
+                >
+                  <i className="fa-brands fa-telegram me-1"></i> Join Telegram Channel
+                </a>
+              </div>
+
               <div className="support-email-card">
                 <div className="d-flex align-items-center justify-content-between gap-2 mb-2">
                   <span className="text-uppercase text-info fw-bold" style={{ fontSize: '0.68rem', letterSpacing: '0.6px' }}>
@@ -920,10 +968,20 @@ export default function Layout() {
             </>
           )}
 
-          {/* 24/7 Support Info */}
+          {/* 24/7 Support & Telegram Info */}
           <div className="mt-3 p-3 rounded-3 text-center" style={{ background: 'rgba(255, 255, 255, 0.02)', border: '1px solid rgba(255, 255, 255, 0.05)' }}>
-            <div className="small text-secondary mb-1">Need help? 24/7 Customer Care</div>
-            <div className="d-flex justify-content-center gap-2">
+            <div className="small text-secondary mb-2">Need help? Connect 24/7</div>
+            <div className="d-flex flex-wrap justify-content-center gap-2">
+              <a
+                href={TELEGRAM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={closeBootstrapOverlays}
+                className="btn btn-sm fw-bold text-white rounded-pill px-3 py-1"
+                style={{ fontSize: '0.76rem', background: 'linear-gradient(135deg, #0088cc, #0ea5e9)', border: 'none' }}
+              >
+                <i className="fa-brands fa-telegram me-1"></i> Join Telegram
+              </a>
               <button
                 type="button"
                 onClick={() => {
