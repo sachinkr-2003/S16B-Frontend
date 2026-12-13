@@ -169,14 +169,14 @@ export default function Layout() {
         {/* Row 1: Brand & Top Main Options */}
         <div className="header-top-row">
           <div className="container-xl">
-            <div className="d-flex align-items-center justify-content-between gap-3">
+            <div className="d-flex align-items-center justify-content-between gap-2">
               {/* Left: Brand Logo & Tagline */}
-              <Link to="/" className="brand-wrapper text-decoration-none" aria-label="S16B Home">
+              <Link to="/" className="brand-wrapper text-decoration-none flex-shrink-0" aria-label="S16B Home">
                 <S16BLogo variant="header" siteName={siteName} />
               </Link>
 
               {/* Right Desktop */}
-              <div className="d-none d-lg-flex align-items-center gap-2 flex-wrap">
+              <div className="d-none d-lg-flex align-items-center gap-1 gap-xl-2 flex-nowrap desktop-top-nav">
                 <Link to="/" className={`top-nav-link ${location.pathname === '/' ? 'active' : ''}`}>
                   <i className="fa-solid fa-house"></i>
                   <span>Home</span>
@@ -308,13 +308,12 @@ export default function Layout() {
                       <span>Deposit</span>
                     </Link>
                     <Link to="/login" className="btn-login-nav">
-                      <i className="fa-solid fa-user me-1"></i>
-                      <span>My Profile</span>
+                      <i className="fa-solid fa-right-to-bracket"></i>
+                      <span>Login</span>
                     </Link>
                     <Link
                       to="/register"
-                      className="btn-deposit-nav"
-                      style={{ background: 'linear-gradient(135deg, #0284c7, #0369a1)' }}
+                      className="btn-register-nav"
                       title="Register"
                     >
                       <i className="fa-solid fa-user-plus"></i>

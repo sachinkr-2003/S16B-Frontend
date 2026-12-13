@@ -10,6 +10,7 @@ export default function AuthPage({ defaultMode = 'login' }) {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const refParam = searchParams.get('ref') || '';
+  const isRegister = defaultMode === 'register';
 
   const [login, setLogin] = useState('');
   const [password, setPassword] = useState('');
@@ -20,6 +21,7 @@ export default function AuthPage({ defaultMode = 'login' }) {
   const [regPhone, setRegPhone] = useState('');
   const [regEmail, setRegEmail] = useState('');
   const [regPassword, setRegPassword] = useState('');
+  const [showRegPass, setShowRegPass] = useState(false);
   const [regRef, setRegRef] = useState(refParam);
 
   const [error, setError] = useState('');
@@ -84,201 +86,326 @@ export default function AuthPage({ defaultMode = 'login' }) {
     }
   };
 
-  if (defaultMode === 'register') {
-    return (
-      <div className="container py-5">
-        <div className="row justify-content-center">
-          <div className="col-md-6 col-lg-5">
-            <div className="card border-0 shadow-lg rounded-4 overflow-hidden">
-              <div className="p-4 text-white text-center" style={{ background: 'linear-gradient(135deg, #09192f 0%, #153965 100%)' }}>
-                <div className="mb-2 d-flex justify-content-center">
-                  <S16BMark size={54} />
-                </div>
-                <h4 className="fw-bold mb-1">Player Registration</h4>
-                <p className="text-white-50 small mb-0">Create your S16B player account instantly</p>
-              </div>
-
-              <div className="card-body p-4 p-md-5 bg-white">
-                {error ? (
-                  <div className="alert alert-danger alert-dismissible fade show rounded-4 border-0 shadow-sm p-3 mb-4 small text-start" role="alert">
-                    <i className="fa-solid fa-triangle-exclamation me-2 text-danger"></i> {error}
-                    <button type="button" className="btn-close" onClick={() => setError('')} aria-label="Close"></button>
-                  </div>
-                ) : null}
-
-                {refParam ? (
-                  <div className="alert alert-warning border border-warning-subtle py-2 px-3 small rounded-3 mb-4 text-start d-flex align-items-center gap-2">
-                    <i className="fa-solid fa-gift text-warning fs-5"></i>
-                    <div>
-                      <span className="text-muted">Referral Applied:</span>{' '}
-                      <strong className="text-dark font-monospace">{refParam}</strong>
-                    </div>
-                  </div>
-                ) : null}
-
-                <form onSubmit={handleRegisterSubmit} className="text-start mb-3">
-                  <div className="mb-3">
-                    <label className="form-label fw-bold small text-muted mb-1">Full Name</label>
-                    <input type="text" className="form-control" value={regName} onChange={(e) => setRegName(e.target.value)} required placeholder="Your Name" />
-                  </div>
-                  <div className="mb-3">
-                    <label className="form-label fw-bold small text-muted mb-1">Mobile Number</label>
-                    <input type="text" className="form-control" value={regPhone} onChange={(e) => setRegPhone(e.target.value)} required placeholder="10-digit mobile" />
-                  </div>
-                  <div className="mb-3">
-                    <label className="form-label fw-bold small text-muted mb-1">Email (optional)</label>
-                    <input type="email" className="form-control" value={regEmail} onChange={(e) => setRegEmail(e.target.value)} placeholder="email@example.com" />
-                  </div>
-                  <div className="mb-3">
-                    <label className="form-label fw-bold small text-muted mb-1">Password</label>
-                    <input type="password" className="form-control" value={regPassword} onChange={(e) => setRegPassword(e.target.value)} required minLength={6} placeholder="Min 6 chars" />
-                  </div>
-                  <div className="mb-4">
-                    <label className="form-label fw-bold small text-muted mb-1">Referral Code (optional)</label>
-                    <input type="text" className="form-control" value={regRef} onChange={(e) => setRegRef(e.target.value)} placeholder="Optional referral code" />
-                  </div>
-                  <button
-                    type="submit"
-                    disabled={submitting}
-                    className="btn btn-primary w-100 py-3 rounded-pill fw-bold shadow-sm"
-                    style={{ background: 'linear-gradient(135deg, #0077b6 0%, #0096c7 100%)', border: 'none' }}
-                  >
-                    {submitting ? 'Creating Account...' : 'Create Player Account'}
-                  </button>
-                </form>
-
-                <div className="pt-3 border-top text-center">
-                  <span className="text-muted small">Already have an account?</span>
-                  <Link to="/login" className="text-decoration-none fw-bold small text-primary ms-1">
-                    Login Here &rarr;
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
   return (
-    <div className="container py-5">
+    <div className="container py-3 py-md-5">
       <div className="row justify-content-center">
-        <div className="col-md-6 col-lg-5 col-xl-4">
+        <div className="col-12 col-sm-10 col-md-7 col-lg-5">
           {success ? (
-            <div className="alert alert-success alert-dismissible fade show rounded-4 border-0 shadow-sm p-3 mb-4 small" role="alert">
+            <div className="alert alert-success alert-dismissible fade show rounded-4 border-0 shadow-sm p-3 mb-3 small" role="alert">
               <i className="fa-solid fa-circle-check me-2 text-success"></i> {success}
               <button type="button" className="btn-close" onClick={() => setSuccess('')} aria-label="Close"></button>
             </div>
           ) : null}
 
-          {error ? (
-            <div className="alert alert-danger alert-dismissible fade show rounded-4 border-0 shadow-sm p-3 mb-4 small" role="alert">
-              <i className="fa-solid fa-triangle-exclamation me-2 text-danger"></i> {error}
-              <button type="button" className="btn-close" onClick={() => setError('')} aria-label="Close"></button>
-            </div>
-          ) : null}
-
-          <div className="card border-0 shadow-lg rounded-4 overflow-hidden">
-            <div className="p-4 text-center text-white position-relative" style={{ background: 'linear-gradient(135deg, #09192f 0%, #153965 100%)' }}>
-              <div className="mb-2 d-flex justify-content-center">
-                <S16BMark size={52} />
+          <div
+            className="card border-0 shadow-lg rounded-4 overflow-hidden"
+            style={{ background: '#0b1528', border: '1px solid rgba(56, 189, 248, 0.28)' }}
+          >
+            {/* Unified Luxury Header */}
+            <div
+              className="p-3 p-sm-4 text-center text-white position-relative"
+              style={{
+                background: 'linear-gradient(135deg, #050c1a 0%, #0d2142 55%, #071529 100%)',
+                borderBottom: '1px solid rgba(56, 189, 248, 0.22)',
+              }}
+            >
+              <div className="d-flex justify-content-center mb-2">
+                <S16BMark size={56} />
               </div>
-              <span className="badge bg-success bg-opacity-75 text-white px-3 py-1 rounded-pill mb-2 small fw-bold">
-                <i className="fa-solid fa-gamepad me-1"></i> PLAYER PORTAL
-              </span>
-              <h3 className="fw-bold mb-1">Player Login</h3>
-              <p className="text-white-50 small mb-0">Enter your details to bet, play &amp; win live payouts</p>
-            </div>
-
-            <div className="card-body p-4 bg-white">
-              <form onSubmit={handleLoginSubmit}>
-                <div className="mb-3">
-                  <label htmlFor="loginInput" className="form-label fw-bold small text-muted">
-                    Mobile Number / Email
-                  </label>
-                  <div className="input-group">
-                    <span className="input-group-text bg-light border-end-0 text-muted">
-                      <i className="fa-solid fa-mobile-screen"></i>
-                    </span>
-                    <input
-                      type="text"
-                      className="form-control bg-light border-start-0 py-2"
-                      id="loginInput"
-                      name="login"
-                      value={login}
-                      onChange={(e) => setLogin(e.target.value)}
-                      placeholder="Enter mobile or email"
-                      required
-                      autoFocus
-                    />
-                  </div>
-                </div>
-
-                <div className="mb-3">
-                  <label htmlFor="passwordInput" className="form-label fw-bold small text-muted">
-                    Password
-                  </label>
-                  <div className="input-group">
-                    <span className="input-group-text bg-light border-end-0 text-muted">
-                      <i className="fa-solid fa-lock"></i>
-                    </span>
-                    <input
-                      type={showPass ? 'text' : 'password'}
-                      className="form-control bg-light border-start-0 border-end-0 py-2"
-                      id="passwordInput"
-                      name="password"
-                      value={password}
-                      onChange={(e) => setPassword(e.target.value)}
-                      placeholder="••••••••"
-                      required
-                    />
-                    <button
-                      type="button"
-                      className="input-group-text bg-light border-start-0 text-muted"
-                      onClick={() => setShowPass((v) => !v)}
-                    >
-                      <i className={`fa-regular ${showPass ? 'fa-eye-slash' : 'fa-eye'}`}></i>
-                    </button>
-                  </div>
-                </div>
-
-                <div className="d-flex align-items-center justify-content-between mb-4">
-                  <div className="form-check">
-                    <input
-                      className="form-check-input"
-                      type="checkbox"
-                      id="rememberMe"
-                      checked={remember}
-                      onChange={(e) => setRemember(e.target.checked)}
-                    />
-                    <label className="form-check-label small text-muted" htmlFor="rememberMe">
-                      Remember me
-                    </label>
-                  </div>
-                </div>
-
-                <button
-                  type="submit"
-                  disabled={submitting}
-                  className="btn btn-primary w-100 py-3 rounded-pill fw-bold shadow-sm"
-                  style={{ background: 'linear-gradient(135deg, #0077b6 0%, #0096c7 100%)', border: 'none', fontSize: '1rem' }}
+              <div className="d-inline-flex align-items-center gap-1 mb-1">
+                <span className="fw-black fs-4 text-white" style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 900 }}>
+                  S16
+                </span>
+                <span
+                  className="fw-black px-2 rounded-2"
+                  style={{
+                    background: 'linear-gradient(135deg, #10b981, #06b6d4)',
+                    color: '#04121f',
+                    fontFamily: "'Outfit', sans-serif",
+                    fontWeight: 900,
+                    fontSize: '1.1rem',
+                  }}
                 >
-                  <i className="fa-solid fa-arrow-right-to-bracket me-2"></i>
-                  {submitting ? 'Logging in...' : 'Login to Play'}
-                </button>
-              </form>
+                  B
+                </span>
+              </div>
+              <h3 className="fw-bold mb-1 text-white" style={{ fontSize: '1.25rem', fontFamily: "'Outfit', sans-serif" }}>
+                {isRegister ? 'Create Player Account' : 'Player Portal Login'}
+              </h3>
+              <p className="text-white-50 small mb-2">
+                {isRegister
+                  ? 'Join S16B in 15 seconds & start winning live payouts'
+                  : 'Sign in to play Aviator, WinGo, Lottery & 10+ Live Games'}
+              </p>
+              <div className="d-flex flex-wrap justify-content-center gap-2">
+                <span className="badge rounded-pill px-2 py-1" style={{ background: 'rgba(16, 185, 129, 0.16)', color: '#34d399', border: '1px solid rgba(16, 185, 129, 0.35)', fontSize: '0.66rem' }}>
+                  <i className="fa-solid fa-bolt me-1"></i> Instant UPI
+                </span>
+                <span className="badge rounded-pill px-2 py-1" style={{ background: 'rgba(56, 189, 248, 0.16)', color: '#38bdf8', border: '1px solid rgba(56, 189, 248, 0.35)', fontSize: '0.66rem' }}>
+                  <i className="fa-solid fa-shield-halved me-1"></i> 24x7 Secure
+                </span>
+                <span className="badge rounded-pill px-2 py-1" style={{ background: 'rgba(245, 158, 11, 0.16)', color: '#fbbf24', border: '1px solid rgba(245, 158, 11, 0.35)', fontSize: '0.66rem' }}>
+                  <i className="fa-solid fa-trophy me-1"></i> Fast Cashout
+                </span>
+              </div>
+            </div>
 
-              <div className="text-center mt-4 pt-3 border-top">
-                <span className="text-muted small">Don&apos;t have an account?</span>
-                <Link to="/register" className="text-decoration-none fw-bold small text-primary ms-1">
-                  Register New Account &rarr;
-                </Link>
+            <div className="card-body p-3 p-sm-4 bg-white">
+              {/* Quick Mode Switcher */}
+              <div className="row g-2 mb-3 p-1 rounded-pill bg-light border">
+                <div className="col-6">
+                  <Link
+                    to="/login"
+                    onClick={() => setError('')}
+                    className={`btn btn-sm w-100 rounded-pill fw-bold py-2 ${
+                      !isRegister ? 'text-white shadow-sm' : 'text-muted'
+                    }`}
+                    style={!isRegister ? { background: 'linear-gradient(135deg, #07142b, #0f284a)', border: '1px solid #0ea5e9' } : {}}
+                  >
+                    <i className="fa-solid fa-right-to-bracket me-1"></i> Login
+                  </Link>
+                </div>
+                <div className="col-6">
+                  <Link
+                    to={refParam ? `/register?ref=${encodeURIComponent(refParam)}` : '/register'}
+                    onClick={() => setError('')}
+                    className={`btn btn-sm w-100 rounded-pill fw-bold py-2 ${
+                      isRegister ? 'text-white shadow-sm' : 'text-muted'
+                    }`}
+                    style={isRegister ? { background: 'linear-gradient(135deg, #10b981, #0ea5e9)', border: 'none' } : {}}
+                  >
+                    <i className="fa-solid fa-user-plus me-1"></i> Register
+                  </Link>
+                </div>
               </div>
 
-              <div className="text-center mt-3 pt-2">
-                <a href={ADMIN_PORTAL_URL} target="_blank" rel="noopener noreferrer" className="text-muted small text-decoration-none">
-                  <i className="fa-solid fa-shield-halved me-1 text-secondary"></i> Administrator Portal Login &rarr;
+              {error ? (
+                <div className="alert alert-danger alert-dismissible fade show rounded-3 border-0 shadow-sm p-2 px-3 mb-3 small text-start" role="alert">
+                  <i className="fa-solid fa-triangle-exclamation me-2 text-danger"></i> {error}
+                  <button type="button" className="btn-close" onClick={() => setError('')} aria-label="Close"></button>
+                </div>
+              ) : null}
+
+              {isRegister ? (
+                <form onSubmit={handleRegisterSubmit} className="text-start">
+                  {refParam ? (
+                    <div className="alert alert-warning border border-warning-subtle py-2 px-3 small rounded-3 mb-3 d-flex align-items-center gap-2">
+                      <i className="fa-solid fa-gift text-warning"></i>
+                      <div>
+                        <span className="text-muted">Referral Applied:</span>{' '}
+                        <strong className="text-dark font-monospace">{refParam}</strong>
+                      </div>
+                    </div>
+                  ) : null}
+
+                  <div className="mb-3">
+                    <label htmlFor="regName" className="form-label fw-bold small text-muted mb-1">
+                      Full Name <span className="text-danger">*</span>
+                    </label>
+                    <div className="input-group">
+                      <span className="input-group-text bg-light text-muted">
+                        <i className="fa-solid fa-user"></i>
+                      </span>
+                      <input
+                        id="regName"
+                        type="text"
+                        className="form-control bg-light py-2"
+                        value={regName}
+                        onChange={(e) => setRegName(e.target.value)}
+                        required
+                        placeholder="Enter your full name"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="mb-3">
+                    <label htmlFor="regPhone" className="form-label fw-bold small text-muted mb-1">
+                      Mobile Number <span className="text-danger">*</span>
+                    </label>
+                    <div className="input-group">
+                      <span className="input-group-text bg-light text-muted">
+                        <i className="fa-solid fa-mobile-screen"></i>
+                      </span>
+                      <input
+                        id="regPhone"
+                        type="tel"
+                        className="form-control bg-light py-2 font-monospace"
+                        value={regPhone}
+                        onChange={(e) => setRegPhone(e.target.value)}
+                        required
+                        placeholder="10-digit mobile number"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="mb-3">
+                    <label htmlFor="regEmail" className="form-label fw-bold small text-muted mb-1">
+                      Email <span className="text-muted fw-normal">(Optional)</span>
+                    </label>
+                    <div className="input-group">
+                      <span className="input-group-text bg-light text-muted">
+                        <i className="fa-solid fa-envelope"></i>
+                      </span>
+                      <input
+                        id="regEmail"
+                        type="email"
+                        className="form-control bg-light py-2"
+                        value={regEmail}
+                        onChange={(e) => setRegEmail(e.target.value)}
+                        placeholder="email@example.com"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="mb-3">
+                    <label htmlFor="regPassword" className="form-label fw-bold small text-muted mb-1">
+                      Password <span className="text-danger">*</span>
+                    </label>
+                    <div className="input-group">
+                      <span className="input-group-text bg-light text-muted">
+                        <i className="fa-solid fa-lock"></i>
+                      </span>
+                      <input
+                        id="regPassword"
+                        type={showRegPass ? 'text' : 'password'}
+                        className="form-control bg-light py-2"
+                        value={regPassword}
+                        onChange={(e) => setRegPassword(e.target.value)}
+                        required
+                        minLength={6}
+                        placeholder="Minimum 6 characters"
+                      />
+                      <button
+                        type="button"
+                        className="btn btn-light border text-muted"
+                        onClick={() => setShowRegPass((v) => !v)}
+                        aria-label={showRegPass ? 'Hide password' : 'Show password'}
+                      >
+                        <i className={`fa-regular ${showRegPass ? 'fa-eye-slash' : 'fa-eye'}`}></i>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="mb-4">
+                    <label htmlFor="regRef" className="form-label fw-bold small text-muted mb-1">
+                      Referral Code <span className="text-muted fw-normal">(Optional)</span>
+                    </label>
+                    <div className="input-group">
+                      <span className="input-group-text bg-light text-muted">
+                        <i className="fa-solid fa-gift"></i>
+                      </span>
+                      <input
+                        id="regRef"
+                        type="text"
+                        className="form-control bg-light py-2 font-monospace text-uppercase"
+                        value={regRef}
+                        onChange={(e) => setRegRef(e.target.value)}
+                        placeholder="Optional referral code"
+                      />
+                    </div>
+                  </div>
+
+                  <button
+                    type="submit"
+                    disabled={submitting}
+                    className="btn w-100 py-3 rounded-pill fw-bold text-white shadow-sm"
+                    style={{ background: 'linear-gradient(135deg, #10b981 0%, #0284c7 100%)', border: 'none', fontSize: '1rem' }}
+                  >
+                    <i className="fa-solid fa-user-plus me-2"></i>
+                    {submitting ? 'Creating Account...' : 'Create Player Account'}
+                  </button>
+                </form>
+              ) : (
+                <form onSubmit={handleLoginSubmit} className="text-start">
+                  <div className="mb-3">
+                    <label htmlFor="loginInput" className="form-label fw-bold small text-muted mb-1">
+                      Mobile Number / Email
+                    </label>
+                    <div className="input-group">
+                      <span className="input-group-text bg-light text-muted">
+                        <i className="fa-solid fa-mobile-screen"></i>
+                      </span>
+                      <input
+                        type="text"
+                        className="form-control bg-light py-2"
+                        id="loginInput"
+                        name="login"
+                        value={login}
+                        onChange={(e) => setLogin(e.target.value)}
+                        placeholder="Enter mobile or email"
+                        required
+                        autoFocus
+                      />
+                    </div>
+                  </div>
+
+                  <div className="mb-3">
+                    <label htmlFor="passwordInput" className="form-label fw-bold small text-muted mb-1">
+                      Password
+                    </label>
+                    <div className="input-group">
+                      <span className="input-group-text bg-light text-muted">
+                        <i className="fa-solid fa-lock"></i>
+                      </span>
+                      <input
+                        type={showPass ? 'text' : 'password'}
+                        className="form-control bg-light py-2"
+                        id="passwordInput"
+                        name="password"
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                        placeholder="••••••••"
+                        required
+                      />
+                      <button
+                        type="button"
+                        className="btn btn-light border text-muted"
+                        onClick={() => setShowPass((v) => !v)}
+                        aria-label={showPass ? 'Hide password' : 'Show password'}
+                      >
+                        <i className={`fa-regular ${showPass ? 'fa-eye-slash' : 'fa-eye'}`}></i>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="d-flex align-items-center justify-content-between mb-4">
+                    <div className="form-check">
+                      <input
+                        className="form-check-input"
+                        type="checkbox"
+                        id="rememberMe"
+                        checked={remember}
+                        onChange={(e) => setRemember(e.target.checked)}
+                      />
+                      <label className="form-check-label small text-muted" htmlFor="rememberMe">
+                        Keep me logged in
+                      </label>
+                    </div>
+                  </div>
+
+                  <button
+                    type="submit"
+                    disabled={submitting}
+                    className="btn w-100 py-3 rounded-pill fw-bold text-white shadow-sm"
+                    style={{ background: 'linear-gradient(135deg, #07142b 0%, #0284c7 60%, #10b981 100%)', border: 'none', fontSize: '1rem' }}
+                  >
+                    <i className="fa-solid fa-arrow-right-to-bracket me-2"></i>
+                    {submitting ? 'Logging in...' : 'Login to Play'}
+                  </button>
+                </form>
+              )}
+
+              <div className="d-flex flex-wrap align-items-center justify-content-between gap-2 mt-4 pt-3 border-top small">
+                <a
+                  href="https://t.me/S16BGamingOfficial"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-decoration-none fw-semibold text-primary"
+                >
+                  <i className="fa-brands fa-telegram me-1"></i> Official Telegram
+                </a>
+                <a href={ADMIN_PORTAL_URL} target="_blank" rel="noopener noreferrer" className="text-muted text-decoration-none">
+                  <i className="fa-solid fa-shield-halved me-1 text-secondary"></i> Admin Portal &rarr;
                 </a>
               </div>
             </div>

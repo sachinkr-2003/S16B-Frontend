@@ -395,6 +395,42 @@
     background: #0b2545;
     color: #fff;
 }
+.btn-register-nav {
+    background: linear-gradient(135deg, #07142b 0%, #0f284a 100%);
+    color: #34d399;
+    border: 1px solid #0ea5e9;
+    font-weight: 800;
+    padding: 6px 14px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    text-decoration: none;
+    transition: all 0.2s;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 3px 10px rgba(14, 165, 233, 0.22);
+}
+.btn-register-nav:hover {
+    background: linear-gradient(135deg, #0ea5e9 0%, #10b981 100%);
+    color: #04121f;
+    border-color: transparent;
+}
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    .desktop-top-nav .top-nav-link,
+    .desktop-top-nav .btn-deposit-nav,
+    .desktop-top-nav .btn-withdraw-nav,
+    .desktop-top-nav .btn-login-nav,
+    .desktop-top-nav .btn-register-nav,
+    .desktop-top-nav .wallet-pill {
+        padding: 5px 10px;
+        font-size: 0.78rem;
+        gap: 4px;
+    }
+    .desktop-top-nav .wallet-amt {
+        font-size: 0.82rem;
+    }
+}
 .user-dropdown-btn {
     background: #f8fafc;
     border: 1px solid #cbd5e1;

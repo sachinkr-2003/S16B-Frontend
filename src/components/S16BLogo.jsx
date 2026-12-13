@@ -14,7 +14,7 @@ export function S16BMark({ size = 38, admin = false, className = '' }) {
       fill="none"
       className={className}
       aria-hidden="true"
-      style={{ flexShrink: 0, display: 'inline-block', filter: 'drop-shadow(0 3px 8px rgba(6, 182, 212, 0.25))' }}
+      style={{ flexShrink: 0, display: 'inline-block', filter: 'drop-shadow(0 3px 8px rgba(14, 165, 233, 0.28))' }}
     >
       <defs>
         <linearGradient id={`${uid}Bg`} x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
@@ -80,37 +80,73 @@ export function S16BMark({ size = 38, admin = false, className = '' }) {
 
 export default function S16BLogo({ variant = 'header', siteName = 'S16B' }) {
   const isFooter = variant === 'footer';
-  const markSize = isFooter ? 36 : 42;
+  const markSize = isFooter ? 36 : 40;
   const brandPrefix = siteName && siteName !== 'S16B' ? siteName : 'S16';
   const hasSplitB = !siteName || siteName === 'S16B';
 
   return (
-    <span className="d-inline-flex align-items-center gap-2">
+    <span className="d-inline-flex align-items-center gap-2" style={{ flexShrink: 0 }}>
       <S16BMark size={markSize} />
-      <span className={isFooter ? '' : 'brand-text'}>
-        <span className={isFooter ? 'footer-brand-title' : 'brand-title'} style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+      <span className={isFooter ? 'd-flex flex-column' : 'brand-text'} style={{ whiteSpace: 'nowrap' }}>
+        <span
+          className={isFooter ? 'footer-brand-title' : 'brand-title'}
+          style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', lineHeight: 1.05 }}
+        >
           {hasSplitB ? (
             <>
-              <span className={isFooter ? '' : 'brand-vijay'} style={{ letterSpacing: '-0.5px' }}>S16</span>
+              <span
+                className={isFooter ? '' : 'brand-vijay'}
+                style={{
+                  color: isFooter ? '#ffffff' : '#07142b',
+                  letterSpacing: '-0.6px',
+                  fontWeight: 900,
+                }}
+              >
+                S16
+              </span>
               <span
                 className={isFooter ? '' : 'brand-bhagya'}
-                style={{
-                  background: 'linear-gradient(135deg, #10b981, #06b6d4)',
-                  color: '#ffffff',
-                  padding: '0 6px',
-                  borderRadius: '6px',
-                  fontSize: isFooter ? '0.95em' : '0.88em',
-                  lineHeight: 1.25,
-                }}
+                style={
+                  isFooter
+                    ? {
+                        background: 'linear-gradient(135deg, #10b981, #06b6d4)',
+                        color: '#04121f',
+                        padding: '1px 7px',
+                        borderRadius: '6px',
+                        fontSize: '0.9em',
+                        fontWeight: 900,
+                      }
+                    : {
+                        background: 'linear-gradient(135deg, #07142b 0%, #0f284a 100%)',
+                        border: '1.5px solid #0ea5e9',
+                        color: '#34d399',
+                        padding: '0px 7px',
+                        borderRadius: '7px',
+                        fontSize: '0.86em',
+                        fontWeight: 900,
+                        boxShadow: '0 2px 8px rgba(14, 165, 233, 0.22)',
+                      }
+                }
               >
                 B
               </span>
             </>
           ) : (
-            <span className={isFooter ? '' : 'brand-vijay'}>{brandPrefix}</span>
+            <span className={isFooter ? '' : 'brand-vijay'} style={{ color: isFooter ? '#ffffff' : '#07142b' }}>
+              {brandPrefix}
+            </span>
           )}
         </span>
-        <span className={isFooter ? 'footer-tagline' : 'brand-tagline'}>CLEAR • FAST • RELIABLE</span>
+        <span
+          className={isFooter ? 'footer-tagline' : 'brand-tagline'}
+          style={{
+            whiteSpace: 'nowrap',
+            color: isFooter ? '#38bdf8' : '#0284c7',
+            fontWeight: 800,
+          }}
+        >
+          CLEAR • FAST • RELIABLE
+        </span>
       </span>
     </span>
   );
